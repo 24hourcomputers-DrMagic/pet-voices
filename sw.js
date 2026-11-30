@@ -1,6 +1,6 @@
 /* Pet Voices service worker – cache-first app shell for full offline use.
    Reference sounds are synthesised in analyzer.js, so caching the code caches them too. */
-const VERSION = 'pv-v1.0.1';
+const VERSION = 'pv-v1.0.2';
 const ASSETS = [
   './', './index.html', './style.css', './data.js', './mascot.js', './analyzer.js', './app.js',
   './manifest.webmanifest', './privacy-policy.html',

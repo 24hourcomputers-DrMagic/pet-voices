@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Package name | `com.drmagic.petvoices` |
-| Version | 1.0 (versionCode 1), target/compile SDK 37, min SDK 26 |
-| Upload file | `pet-voices-1.0.0-release.aab` — [GitHub Release v1.0.0](https://github.com/24hourcomputers-DrMagic/pet-voices/releases/tag/v1.0.0) |
+| Version | 1.0.1 (versionCode 2), target/compile SDK 37, min SDK 26 |
+| Upload file | `pet-voices-1.0.1-release.aab` — [GitHub Release v1.0.1](https://github.com/24hourcomputers-DrMagic/pet-voices/releases/tag/v1.0.1) |
 | Upload key | `/workspace/pet-voices-app/signing/pet-voices-upload.jks` (alias `petvoices-upload`, cert SHA-256 `8B:9C:4B:B2:…:1A:6A:E8`). **Not in git; back it up.** |
 | Contact email | theverybestcompany@gmail.com |
 | Privacy policy URL | https://24hourcomputers-drmagic.github.io/pet-voices/privacy-policy.html |
@@ -177,7 +177,7 @@ Play Console: **https://play.google.com/console**
 6. **Play App Signing:** on the first AAB upload, accept **Google-managed app signing** (the default). Our keystore becomes the *upload key*. Keep `signing/` backed up, because future updates must be signed with it. If it is lost, request an upload-key reset in Play Console.
 7. **Test track first (strongly recommended):**
    - *Test and release → Testing → Internal testing → Create new release*.
-   - Upload `pet-voices-1.0.0-release.aab`. Release name `1.0 (1)`. Release notes: "First release of Pet Voices."
+   - Upload `pet-voices-1.0.1-release.aab`. Release name `1.0.1 (2)`. Release notes: "First release of Pet Voices."
    - *Save → Review release → Start rollout to Internal testing*.
    - Add testers (email list) and install via the opt-in link to check the mic permission on a real phone.
 8. **Closed testing requirement (personal accounts):** developer accounts created after 13 Nov 2023 must run a **closed test with at least 12 testers opted in for 14 consecutive days** before production access is granted.

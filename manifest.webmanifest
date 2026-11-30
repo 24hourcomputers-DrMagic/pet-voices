@@ -1,6 +1,7 @@
 {
   "name": "Pet Voices",
   "short_name": "Pet Voices",
+  "version": "1.0.1",
   "description": "Record your pet and get a fun cartoon translation of what they might be saying. Works offline.",
   "id": "./",
   "start_url": "./index.html",
