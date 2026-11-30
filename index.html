@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pet Voices – what is your pet saying?</title>
+<meta name="description" content="Record your pet and get a fun, cartoon translation of what they might be saying. Works offline; audio never leaves your device.">
+<meta name="theme-color" content="#ffd9c7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pet Voices">
+<link rel="preload" href="fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<main class="app">
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="44" height="44">
+      <div><h1>Pet Voices</h1><p class="tag">What is your pet trying to say?</p></div>
+    </div>
+    <span id="netPill" class="pill online" role="status" aria-live="polite">● Online</span>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Mode">
+    <button role="tab" id="tab-translate" aria-controls="panel-translate" aria-selected="true" class="tab active" data-tab="translate">🗣️ Translate</button>
+    <button role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" class="tab" data-tab="compare">🎵 Compare</button>
+    <span class="tab-ink" aria-hidden="true"></span>
+  </nav>
+
+  <section class="card setup" aria-label="About your pet">
+    <div class="field-row">
+      <label class="field grow">
+        <span class="lbl">Who's talking?</span>
+        <select id="animal" aria-label="Animal type"></select>
+      </label>
+      <label class="field name">
+        <span class="lbl">Name <em>(optional)</em></span>
+        <input id="petName" type="text" placeholder="Biscuit" maxlength="24" autocomplete="off">
+      </label>
+    </div>
+    <div class="field-row three">
+      <label class="field">
+        <span class="lbl" id="typeLabel">Breed</span>
+        <input id="petType" list="typeList" placeholder="Start typing…" autocomplete="off">
+        <datalist id="typeList"></datalist>
+      </label>
+      <label class="field">
+        <span class="lbl">Age</span>
+        <select id="petAge">
+          <option value="unknown">Unknown</option>
+          <option value="baby">Baby / young</option>
+          <option value="adult" selected>Adult</option>
+          <option value="senior">Senior</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="lbl">Sex</span>
+        <select id="petSex">
+          <option value="unknown">Unsure</option>
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <!-- TRANSLATE -->
+  <section id="panel-translate" role="tabpanel" aria-labelledby="tab-translate" class="panel">
+    <div class="stage">
+      <div id="bubble" class="bubble hidden" role="status" aria-live="polite">
+        <p id="phrase" class="phrase"></p>
+        <div class="bubble-meta">
+          <span id="moodChip" class="chip"></span>
+          <span id="confidence" class="chip conf"></span>
+        </div>
+        <p id="why" class="why"></p>
+      </div>
+      <div class="pet">
+        <div id="moodRing" class="mood-ring" aria-hidden="true"></div>
+        <div id="mascot" class="mascot"></div>
+      </div>
+    </div>
+
+    <div class="recorder">
+      <canvas id="wave" class="wave" width="640" height="96" aria-hidden="true"></canvas>
+      <button id="recBtn" class="rec" type="button" aria-label="Start recording your pet">
+        <span class="rec-glow" aria-hidden="true"></span>
+        <span class="rec-face"><svg viewBox="0 0 64 64" aria-hidden="true" class="mic"><rect x="22" y="8" width="20" height="32" rx="10" fill="#fff"/><path d="M14 30a18 18 0 0 0 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M32 48v8M24 56h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="stop" aria-hidden="true"></span></span>
+      </button>
+      <p id="recLabel" class="rec-label">Tap to listen</p>
+      <p id="timer" class="timer" aria-live="off">Up to 10 seconds</p>
+      <div class="alt">
+        <label class="btn ghost" for="fileIn">📁 Upload a sound</label>
+        <input id="fileIn" type="file" accept="audio/*" class="sr-only">
+        <button id="demoBtn" class="btn ghost" type="button">✨ Try a demo</button>
+      </div>
+      <audio id="player" controls class="player hidden" aria-label="Your recording"></audio>
+      <p id="status" class="status" role="alert"></p>
+    </div>
+
+    <details class="card legend">
+      <summary>🎨 Mood ring colours</summary>
+      <ul id="legendList" class="legend-list"></ul>
+    </details>
+
+    <section class="card history" aria-labelledby="histTitle">
+      <div class="hist-head"><h2 id="histTitle">Recent translations</h2><button id="clearHist" class="btn small ghost" type="button">Clear</button></div>
+      <ul id="histList" class="hist-list"></ul>
+      <p id="histEmpty" class="empty">No translations yet. Record your pet to start! 🐶🐱🐔</p>
+    </section>
+  </section>
+
+  <!-- COMPARE -->
+  <section id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" class="panel" hidden>
+    <div class="card">
+      <h2>1 · Pick a reference sound</h2>
+      <p class="hint">These are original sounds synthesised right on your device (no recordings of real animals, no copyrighted audio).</p>
+      <div id="refList" class="ref-list" role="list"></div>
+    </div>
+    <div class="card center">
+      <h2>2 · Record your pet</h2>
+      <canvas id="wave2" class="wave" width="640" height="96" aria-hidden="true"></canvas>
+      <button id="recBtn2" class="rec small-rec" type="button" aria-label="Record your pet for comparison">
+        <span class="rec-glow" aria-hidden="true"></span>
+        <span class="rec-face"><svg viewBox="0 0 64 64" aria-hidden="true" class="mic"><rect x="22" y="8" width="20" height="32" rx="10" fill="#fff"/><path d="M14 30a18 18 0 0 0 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M32 48v8M24 56h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="stop" aria-hidden="true"></span></span>
+      </button>
+      <p id="timer2" class="timer">Tap to record (up to 10 s)</p>
+      <div class="alt">
+        <label class="btn ghost" for="fileIn2">📁 Upload</label>
+        <input id="fileIn2" type="file" accept="audio/*" class="sr-only">
+        <button id="selfTest" class="btn ghost" type="button">🧪 Use a sample</button>
+      </div>
+      <audio id="player2" controls class="player hidden" aria-label="Your comparison recording"></audio>
+    </div>
+    <div class="card center">
+      <h2>3 · How close is it?</h2>
+      <div class="meter" id="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Similarity">
+        <svg viewBox="0 0 220 130" aria-hidden="true">
+          <defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#9b7be0"/><stop offset=".5" stop-color="#f7a440"/><stop offset="1" stop-color="#7ccf9a"/></linearGradient></defs>
+          <path d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="#f1e4dc" stroke-width="20" stroke-linecap="round"/>
+          <path id="meterArc" d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="url(#mg)" stroke-width="20" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+          <g id="needle" transform="rotate(-90 110 115)"><line x1="110" y1="115" x2="110" y2="42" stroke="#5a3e4b" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="115" r="10" fill="#5a3e4b"/></g>
+        </svg>
+        <div class="meter-num"><span id="meterNum">–</span><small>% similar</small></div>
+      </div>
+      <p id="meterMsg" class="meter-msg">Pick a reference, then record your pet.</p>
+      <ul id="meterParts" class="parts"></ul>
+    </div>
+  </section>
+
+  <footer class="about">
+    <details>
+      <summary>About Pet Voices &amp; honesty note</summary>
+      <p>Pet Voices listens to your recording <strong>on your device</strong> (nothing is uploaded) and measures simple sound features: length, loudness, pitch (via autocorrelation), whether the pitch rises or falls, how many separate bursts there are, how bright or noisy the sound is, and how steady it is. Those, plus the animal type and age, are matched against hand-written phrase banks.</p>
+      <p><strong>This is a fun, heuristic estimate, not a scientific translation.</strong> Animals also communicate with body language and context. Trust your own knowledge of your pet, and ask a vet about any health or behaviour worries.</p>
+      <p>Compare mode scores similarity using MFCC-style timbre features aligned with dynamic time warping, plus pitch, rhythm, duration and brightness.</p>
+      <p><a href="privacy-policy.html">Privacy policy</a> · Fonts: Fredoka &amp; Nunito (SIL Open Font License) · v1.0</p>
+    </details>
+  </footer>
+</main>
+<div id="confetti" class="confetti" aria-hidden="true"></div>
+<script src="data.js"></script>
+<script src="mascot.js"></script>
+<script src="analyzer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

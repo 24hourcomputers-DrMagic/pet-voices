@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pet Voices</string>
+    <string name="title_activity_main">Pet Voices</string>
+    <string name="package_name">com.drmagic.petvoices</string>
+    <string name="custom_url_scheme">com.drmagic.petvoices</string>
+</resources>

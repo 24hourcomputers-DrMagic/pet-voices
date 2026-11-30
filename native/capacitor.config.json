@@ -1,0 +1,6 @@
+{
+  "appId": "com.drmagic.petvoices",
+  "appName": "Pet Voices",
+  "webDir": "www",
+  "android": { "backgroundColor": "#fff6ef" }
+}
