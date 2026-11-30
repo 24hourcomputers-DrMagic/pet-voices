@@ -1,5 +1,7 @@
 # Pet Voices – Google Play store listing
 
+> Superseded by **play-store-listing.md** (full Play Console pack: data safety, content rating, publishing steps).
+
 ## App title (≤ 30 chars)
 Pet Voices: Pet Translator
 
