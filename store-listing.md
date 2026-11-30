@@ -40,4 +40,4 @@ Entertainment
 
 ## Contact / privacy
 Privacy policy: https://24hourcomputers-drmagic.github.io/pet-voices/privacy-policy.html
-Contact email: [CONTACT EMAIL PLACEHOLDER]
+Contact email: theverybestcompany@gmail.com
